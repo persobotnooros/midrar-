@@ -1,0 +1,10 @@
+{
+  "name": "Remix مِدْرَار | Midrar",
+  "description": "Comprehensive Islamic companion featuring prayer times, Quran in Riwayat Qalun, Tafsir, Qibla, Fasting Tracker, Adhkar, and Islamic Habits. Dev by Elayba Nizar – Tunisia.تطبيق اسلامي شامل مجاني -صدقة جارية بادن الله",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

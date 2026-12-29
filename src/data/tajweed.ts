@@ -1,0 +1,305 @@
+import type { TajweedCategoryId, TajweedRuleItem } from '../types';
+
+export interface TajweedCategoryMeta {
+  id: TajweedCategoryId;
+  labelAr: string;
+  subtitleAr: string;
+}
+
+export const TAJWEED_CATEGORIES: TajweedCategoryMeta[] = [
+  {
+    id: 'qalun_usool',
+    labelAr: 'أصول قالون',
+    subtitleAr: 'أهم القواعد الخاصة برواية قالون عن نافع المدني المعتمدة في تونس وليبيا',
+  },
+  {
+    id: 'nun_tanween',
+    labelAr: 'النون الساكنة والتنوين',
+    subtitleAr: 'الأحكام الأربعة للنون الساكنة والتنوين عند ملاقاة حروف الهجاء',
+  },
+  {
+    id: 'mim_sakinah',
+    labelAr: 'الميم الساكنة',
+    subtitleAr: 'أحكام الميم الساكنة: الإخفاء الشفوي، الإدغام الشفوي، والإظهار الشفوي',
+  },
+  {
+    id: 'madd',
+    labelAr: 'أحكام المدود',
+    subtitleAr: 'مقدار إطالة الصوت بحرف المد (الألف، الواو، الياء) بحسب سببه',
+  },
+  {
+    id: 'qalqalah_other',
+    labelAr: 'القلقلة والغنة والتفخيم',
+    subtitleAr: 'صفات الحروف التطبيقية التي تضبط جمال الأداء وسلامة النطق',
+  },
+];
+
+export const TAJWEED_RULES: TajweedRuleItem[] = [
+  // ── أصول رواية قالون عن نافع ──
+  {
+    id: 'qalun-malik',
+    category: 'qalun_usool',
+    titleAr: 'قراءة «مَلِكِ يَوْمِ الدِّينِ»',
+    harakatAr: 'بغير ألف',
+    summaryAr: 'يقرأ الإمام قالون عن نافع «مَلِكِ» في سورة الفاتحة بغير ألف بعد الميم، كما يُعدّ «أَنْعَمْتَ عَلَيْهِمْ» آية مستقلة (الآية 6) دون عدّ البسملة آية أولى.',
+    exampleAr: 'مَلِكِ يَوْمِ الدِّينِ',
+    exampleNoteAr: 'سورة الفاتحة — الآية 3 في العد المدني',
+  },
+  {
+    id: 'qalun-mim-jam',
+    category: 'qalun_usool',
+    titleAr: 'صلة ميم الجمع وإسكانها',
+    lettersAr: 'ـمْ',
+    harakatAr: 'وجهان: الإسكان أو الصلة (2 أو 4)',
+    colorKey: 'n',
+    summaryAr: 'يمتاز قالون بوجهين صحيحين في ميم الجمع إذا وقع بعدها متحرك: الإسكان (الوجه المقدم)، أو الصلة بواو لفظية مضمومة بمقدار حركتين، وتُمدّ أربعاً إن جاء بعدها همز قطع على وجه التوسط.',
+    exampleAr: 'عَلَيْهِمُۥ وَأَنْذَرْتَهُمُۥ',
+    exampleNoteAr: 'إذا سبقت ميم الجمع همزة قطع جاز القصر والتوسط مع الصلة',
+  },
+  {
+    id: 'qalun-munfasil',
+    category: 'qalun_usool',
+    titleAr: 'قصر المد المنفصل وتوسطه',
+    harakatAr: 'وجهان: 2 أو 4 حركات',
+    colorKey: 'o',
+    summaryAr: 'لقالون في المد المنفصل (مثل: بِمَا أُنْزِلَ) وجهان: القصر بمقدار حركتين (المقدم)، أو التوسط بمقدار أربع حركات. أما المد المتصل ففيه التوسط (4 حركات).',
+    exampleAr: 'بِمَا أُنْزِلَ · يَا أَيُّهَا',
+    exampleNoteAr: 'يتفق وجه قصر المنفصل مع إسكان ميم الجمع في الترتيل اليومي المألوف',
+  },
+  {
+    id: 'qalun-basmalah',
+    category: 'qalun_usool',
+    titleAr: 'البسملة بين السورتين',
+    harakatAr: 'واجبة بين السور (عدا التوبة)',
+    summaryAr: 'يأتي قالون بالبسملة بين كل سورتين متتاليتين في القراءة، إلا بين الأنفال وبراءة (التوبة) فله الوصل أو السكت أو الوقف بدون بسملة.',
+    exampleAr: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+    exampleNoteAr: 'وله ثلاثة أوجه جائزة عند وصل نهاية سورة بأول أخرى مع البسملة (الكل، فصل الأول، وصل الثاني بالثالث)',
+  },
+  {
+    id: 'qalun-hamzatayn',
+    category: 'qalun_usool',
+    titleAr: 'تسهيل الهمزتين من كلمة',
+    harakatAr: 'تسهيل مع إدخال ألف',
+    summaryAr: 'إذا اجتمعت همزتان مفتوحتان أو مفتوحة ومكسورة أو مفتوحة ومضمومة في كلمة واحدة، سهّل قالون الهمزة الثانية بينها وبين حرف حركتها مع إدخال ألف فاصلة بينهما.',
+    exampleAr: 'أَءَاْنذَرْتَهُمْ · أَءِاْلَهُنَا',
+    exampleNoteAr: 'من أبرز خصائص قراءة نافع الرقيقة في الأداء',
+  },
+  {
+    id: 'qalun-tawrah',
+    category: 'qalun_usool',
+    titleAr: 'تقليل «التَّوْرَاةَ»',
+    harakatAr: 'وجهان: الفتح أو التقليل',
+    summaryAr: 'لقالون في ألف كلمة «التَّوْرَاةَ» حيث وقعت في القرآن الكريم وجهان: الفتح أو التقليل (بين الفتح والإمالة الكبرى)، ولا إمالة كبرى له إلا في حرف الهاء من «طه».',
+    exampleAr: 'التَّوْرَىٰةَ · طه',
+    exampleNoteAr: 'تُقرأ الهاء في «طه» بالإمالة الكبرى (بين الفتحة والكسرة)',
+  },
+
+  // ── النون الساكنة والتنوين ──
+  {
+    id: 'nun-izhar',
+    category: 'nun_tanween',
+    titleAr: 'الإظهار الحلقي',
+    lettersAr: 'ء هـ ع ح غ خ',
+    harakatAr: 'بغير غنة زائدة',
+    summaryAr: 'إخراج النون الساكنة أو التنوين من مخرجهما بوضوح دون غنة مطوّلة إذا أتى بعدهما أحد حروف الحلق الستة.',
+    exampleAr: 'مِنْ خَوْفٍ · عَلِيمٌ حَكِيمٌ · مِنْهُمْ',
+    exampleNoteAr: 'مجموعة في أوائل: أخي هاك علماً حازه غير خاسر',
+  },
+  {
+    id: 'nun-idgham-ghunnah',
+    category: 'nun_tanween',
+    titleAr: 'الإدغام بغنة',
+    lettersAr: 'ي ن م و (ينمو)',
+    harakatAr: 'غنة بمقدار حركتين',
+    colorKey: 'a',
+    summaryAr: 'إدخال النون الساكنة أو التنوين في أحد حروف «ينمو» بحيث يصيران حرفاً واحداً مشدداً مصحوباً بغنة تخرج من الخيشوم.',
+    exampleAr: 'فَمَنْ يَعْمَلْ · مِنْ نِعْمَةٍ · هُدًى وَرَحْمَةٌ',
+    exampleNoteAr: 'يُستثنى إذا اجتمعت النون والحرف في كلمة واحدة (الدُّنْيَا، بُنْيَانٌ، قِنْوَانٌ، صِنْوَانٌ) فيجب الإظهار المطلق',
+  },
+  {
+    id: 'nun-idgham-bila',
+    category: 'nun_tanween',
+    titleAr: 'الإدغام بغير غنة',
+    lettersAr: 'ل ر',
+    harakatAr: 'دون غنة',
+    colorKey: 'u',
+    summaryAr: 'إدخال النون الساكنة أو التنوين في اللام أو الراء إدغاماً كاملاً تذهب معه ذات النون وغنتها معاً.',
+    exampleAr: 'مِنْ رَبِّهِمْ · هُدًى لِلْمُتَّقِينَ',
+    exampleNoteAr: 'تُشدّد اللام والراء مع تخليص الصوت من الخيشوم',
+  },
+  {
+    id: 'nun-iqlab',
+    category: 'nun_tanween',
+    titleAr: 'الإقلاب (القلب)',
+    lettersAr: 'ب',
+    harakatAr: 'غنة بمقدار حركتين',
+    colorKey: 'i',
+    summaryAr: 'قلب النون الساكنة أو التنوين ميماً مخفاةً عند حرف الباء مع بقاء الغنة وإطباق الشفتين برفق دون كزّ.',
+    exampleAr: 'مِنْ بَعْدِ · سَمِيعٌ بَصِيرٌ',
+    exampleNoteAr: 'علامتها في المصحف ميم صغيرة فوق النون أو التنوين (مـ)',
+  },
+  {
+    id: 'nun-ikhfa',
+    category: 'nun_tanween',
+    titleAr: 'الإخفاء الحقيقي',
+    lettersAr: 'باقي الحروف (15 حرفاً)',
+    harakatAr: 'غنة بمقدار حركتين',
+    colorKey: 'f',
+    summaryAr: 'النطق بالنون الساكنة أو التنوين بصفة بين الإظهار والإدغام، عارياً عن التشديد، مع بقاء الغنة وتفخيمها إن تلتها حروف التفخيم.',
+    exampleAr: 'مِنْ قَبْلُ · الْإِنْسَانَ · عَزِيزٌ ذُو انْتِقَامٍ',
+    exampleNoteAr: 'تُفخّم الغنة قبل (ص ض ط ظ ق) وتُرقّق قبل باقي الحروف',
+  },
+
+  // ── الميم الساكنة ──
+  {
+    id: 'mim-ikhfa',
+    category: 'mim_sakinah',
+    titleAr: 'الإخفاء الشفوي',
+    lettersAr: 'ب',
+    harakatAr: 'غنة بمقدار حركتين',
+    colorKey: 'c',
+    summaryAr: 'إخفاء الميم الساكنة عند ملاقاتها حرف الباء في كلمتين مع إبقاء الغنة وتلامس الشفتين بلطف.',
+    exampleAr: 'تَرْمِيهِمْ بِحِجَارَةٍ · وَمَا هُمْ بِمُؤْمِنِينَ',
+    exampleNoteAr: 'سمّي شفوياً لخروج الميم والباء من الشفتين',
+  },
+  {
+    id: 'mim-idgham',
+    category: 'mim_sakinah',
+    titleAr: 'الإدغام الشفوي (المتماثلين)',
+    lettersAr: 'م',
+    harakatAr: 'غنة بمقدار حركتين',
+    colorKey: 'w',
+    summaryAr: 'إدخال الميم الساكنة في ميم متحركة بعدها فتصيران ميماً واحدة مشددة مع غنة أكمل ما تكون.',
+    exampleAr: 'لَهُمْ مَغْفِرَةٌ · أَطْعَمَهُمْ مِنْ جُوعٍ',
+    exampleNoteAr: 'يُميّز في المصحف بوضع شدة على الميم الثانية',
+  },
+  {
+    id: 'mim-izhar',
+    category: 'mim_sakinah',
+    titleAr: 'الإظهار الشفوي',
+    lettersAr: 'باقي الحروف (26 حرفاً)',
+    harakatAr: 'بغير غنة مطوّلة',
+    summaryAr: 'إخراج الميم الساكنة واضحة من مخرجها عند جميع الحروف عدا الميم والباء، ويزداد الحذر عند الواو والفاء لقرب المخرج.',
+    exampleAr: 'هُمْ فِيهَا · عَلَيْهِمْ وَلَا الضَّالِّينَ',
+    exampleNoteAr: 'احذر إخفاء الميم عند الواو أو الفاء',
+  },
+
+  // ── أحكام المدود ──
+  {
+    id: 'madd-tabii',
+    category: 'madd',
+    titleAr: 'المد الطبيعي (الأصلي)',
+    lettersAr: 'ا و ي',
+    harakatAr: 'حركتان',
+    colorKey: 'n',
+    summaryAr: 'المد الذي لا يتوقف على همز أو سكون، بل به تقوم ذات الحرف فلا يُنقص عن حركتين ولا يُزاد.',
+    exampleAr: 'نُوحِيهَا · قَالَ · الرَّحْمَٰنِ',
+    exampleNoteAr: 'يلحق به مد العوض ومد الصلة الصغرى ومد التمكين',
+  },
+  {
+    id: 'madd-muttasil',
+    category: 'madd',
+    titleAr: 'المد الواجب المتصل',
+    lettersAr: 'حرف مد + همز في كلمة واحدة',
+    harakatAr: '4 حركات (عند قالون)',
+    colorKey: 'o',
+    summaryAr: 'أن يأتي حرف المد وبعده همزة في نفس الكلمة، ويمدّه قالون بمقدار أربع حركات توسطاً.',
+    exampleAr: 'السَّمَاءُ · جَاءَ · الْمَلَائِكَةُ',
+    exampleNoteAr: 'وسُمّي واجباً لاتفاق القراء على مده فوق الطبيعي',
+  },
+  {
+    id: 'madd-munfasil',
+    category: 'madd',
+    titleAr: 'المد الجائز المنفصل',
+    lettersAr: 'حرف مد آخر كلمة + همز أول التالية',
+    harakatAr: '2 أو 4 حركات (عند قالون)',
+    colorKey: 'o',
+    summaryAr: 'أن يأتي حرف المد في آخر كلمة والهمزة في أول الكلمة التي تليها، ولقالون فيه القصر (حركتان) أو التوسط (4 حركات).',
+    exampleAr: 'إِنَّا أَنْزَلْنَاهُ · قُوا أَنْفُسَكُمْ',
+    exampleNoteAr: 'لا بد من توحيد الوجه الذي تقرأ به طوال التلاوة الواحدة',
+  },
+  {
+    id: 'madd-arid',
+    category: 'madd',
+    titleAr: 'المد العارض للسكون',
+    lettersAr: 'حرف مد قبل حرف يُوقف عليه',
+    harakatAr: '2 أو 4 أو 6 حركات',
+    colorKey: 'p',
+    summaryAr: 'أن يقع بعد حرف المد سكون عارض بسبب الوقف على آخر الكلمة، ويجوز فيه القصر والتوسط والإشباع.',
+    exampleAr: 'الْعَالَمِينَ · الرَّحِيمِ · نَسْتَعِينُ',
+    exampleNoteAr: 'إن لم تقف على الكلمة عاد إلى مدّه الطبيعي (حركتين)',
+  },
+  {
+    id: 'madd-lazim',
+    category: 'madd',
+    titleAr: 'المد اللازم',
+    lettersAr: 'حرف مد + سكون أصلي',
+    harakatAr: '6 حركات وجوباً',
+    colorKey: 'm',
+    summaryAr: 'أن يأتي بعد حرف المد سكون أصلي وصلاً ووقفاً سواء في كلمة (مثقل/مخفف) أو في حروف فواتح السور.',
+    exampleAr: 'وَلَا الضَّالِّينَ · الْحَاقَّةُ · الم',
+    exampleNoteAr: 'أطول أنواع المدود وتجب إطالته ست حركات لجميع القراء',
+  },
+
+  // ── القلقلة والغنة والتفخيم ──
+  {
+    id: 'rule-qalqalah',
+    category: 'qalqalah_other',
+    titleAr: 'القلقلة',
+    lettersAr: 'ق ط ب ج د (قطب جد)',
+    harakatAr: 'اضطراب خفيف بالحرف الساكن',
+    colorKey: 'q',
+    summaryAr: 'اهتزاز الصوت عند النطق بأحد حروف «قطب جد» حين يكون ساكناً، فتكون صغرى في وسط الكلمة وكبرى عند الوقف.',
+    exampleAr: 'أَحَدٌ · الصَّمَدُ · الْأَبْتَرُ · يَلِدْ',
+    exampleNoteAr: 'تُؤدى القلقلة دون ميلها إلى فتحة أو كسرة أو ضمة',
+  },
+  {
+    id: 'rule-ghunnah',
+    category: 'qalqalah_other',
+    titleAr: 'النون والميم المشددتان (الغنة)',
+    lettersAr: 'نّ · مّ',
+    harakatAr: 'حركتان وجوباً',
+    colorKey: 'g',
+    summaryAr: 'صوت رخيم يخرج من الخيشوم يلازم النون والميم، وتظهر أكمل مراتبه عند التشديد فيجب إشباعها حركتين.',
+    exampleAr: 'إِنَّ · ثُمَّ · النَّاسِ · الْجِنَّةِ',
+    exampleNoteAr: 'تُراعى أيضاً في الإدغام بغنة والإخفاء والإقلاب',
+  },
+  {
+    id: 'rule-tafkhim',
+    category: 'qalqalah_other',
+    titleAr: 'التفخيم والترقيق',
+    lettersAr: 'خص ضغط قظ',
+    summaryAr: 'حروف الاستعلاء السبعة «خص ضغط قظ» تُفخّم دائماً، بينما تُرقّق باقي الحروف عدا الألف واللام في لفظ الجلالة والراء فلها أحوال خاصة.',
+    exampleAr: 'خَالِدِينَ · الصِّرَاطَ · بِسْمِ اللَّهِ',
+    exampleNoteAr: 'تُفخّم لام لفظ الجلالة إن سُبقت بفتح أو ضم وتُرقّق بعد الكسر',
+  },
+  {
+    id: 'rule-lam-shamsiyyah',
+    category: 'qalqalah_other',
+    titleAr: 'اللام الشمسية وهمزة الوصل',
+    lettersAr: 'الـ + الحروف الشمسية',
+    colorKey: 'l',
+    summaryAr: 'اللام الشمسية لا تُلفظ وصلاً ويدخل صوت الحرف الذي قبلها في الحرف المشدد بعدها، وهمزة الوصل تسقط في درج الكلام.',
+    exampleAr: 'الشَّمْسِ · الرَّحْمَٰنِ · الصَّلَاةَ',
+    exampleNoteAr: 'تُلوّن بالحبر الرمادي الخافت في المصحف الملوّن للدلالة على عدم لفظها وصلاً',
+  },
+];
+
+export interface TajweedLegendItem {
+  key: string;
+  labelAr: string;
+  swatchClass: string;
+  textClass: string;
+}
+
+export const TAJWEED_LEGEND: TajweedLegendItem[] = [
+  { key: 'g', labelAr: 'غنة (حركتان)', swatchClass: 'bg-emerald-500', textClass: 'text-emerald-700 dark:text-emerald-300' },
+  { key: 'f', labelAr: 'إخفاء حقيقي / شفوي', swatchClass: 'bg-amber-500', textClass: 'text-amber-700 dark:text-amber-300' },
+  { key: 'i', labelAr: 'إقلاب', swatchClass: 'bg-sky-500', textClass: 'text-sky-700 dark:text-sky-300' },
+  { key: 'q', labelAr: 'قلقلة', swatchClass: 'bg-cyan-500', textClass: 'text-cyan-700 dark:text-cyan-300' },
+  { key: 'n', labelAr: 'مد طبيعي / صلة صغرى', swatchClass: 'bg-teal-500', textClass: 'text-teal-700 dark:text-teal-300' },
+  { key: 'o', labelAr: 'مد متصل / منفصل', swatchClass: 'bg-rose-500', textClass: 'text-rose-700 dark:text-rose-300' },
+  { key: 'm', labelAr: 'مد لازم (6 حركات)', swatchClass: 'bg-purple-500', textClass: 'text-purple-700 dark:text-purple-300' },
+  { key: 'p', labelAr: 'مد عارض للسكون', swatchClass: 'bg-indigo-500', textClass: 'text-indigo-700 dark:text-indigo-300' },
+  { key: 'l', labelAr: 'حروف لا تُلفظ وصلاً', swatchClass: 'bg-slate-400', textClass: 'text-slate-400 dark:text-slate-500' },
+];

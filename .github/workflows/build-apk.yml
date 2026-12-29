@@ -1,0 +1,148 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Midrar APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Install Capacitor Android tooling
+        run: npm install --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Generate and sync Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Enable location permissions in AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "ACCESS_FINE_LOCATION" "$MANIFEST"; then
+            sed -i 's|</manifest>|    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n</manifest>|' "$MANIFEST"
+          fi
+
+      - name: Configure Android system bars and edge-to-edge safety
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+
+          styles_path = "android/app/src/main/res/values/styles.xml"
+          v35_dir = "android/app/src/main/res/values-v35"
+          v35_styles_path = os.path.join(v35_dir, "styles.xml")
+
+          if not os.path.exists(styles_path):
+              raise SystemExit(f"Missing {styles_path}")
+
+          def set_item(style_el, name, value):
+              for item in style_el.findall("item"):
+                  if item.get("name") == name:
+                      item.text = value
+                      return
+              item = ET.SubElement(style_el, "item", {"name": name})
+              item.text = value
+
+          tree = ET.parse(styles_path)
+          root = tree.getroot()
+          for style_el in root.findall("style"):
+              if style_el.get("name") in ("AppTheme.NoActionBar", "AppTheme.NoActionBarLaunch"):
+                  set_item(style_el, "android:fitsSystemWindows", "true")
+                  set_item(style_el, "android:statusBarColor", "#04150f")
+                  set_item(style_el, "android:navigationBarColor", "#04150f")
+                  set_item(style_el, "android:windowLightStatusBar", "false")
+                  set_item(style_el, "android:windowLightNavigationBar", "false")
+
+          ET.indent(tree, space="    ")
+          tree.write(styles_path, encoding="utf-8", xml_declaration=True)
+
+          os.makedirs(v35_dir, exist_ok=True)
+          v35_tree = ET.parse(styles_path)
+          v35_root = v35_tree.getroot()
+          for style_el in v35_root.findall("style"):
+              if style_el.get("name") in ("AppTheme.NoActionBar", "AppTheme.NoActionBarLaunch"):
+                  set_item(style_el, "android:windowOptOutEdgeToEdgeEnforcement", "true")
+
+          ET.indent(v35_tree, space="    ")
+          v35_tree.write(v35_styles_path, encoding="utf-8", xml_declaration=True)
+          print("Updated Android styles.xml and values-v35/styles.xml for system bar clearance.")
+          PY
+
+      - name: Configure Android SDK (API 35)
+        run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "Using Android SDK at: $SDK_DIR"
+          if [ ! -d "$SDK_DIR" ]; then
+            echo "ERROR: Android SDK directory not found at $SDK_DIR"
+            exit 1
+          fi
+          echo "sdk.dir=$SDK_DIR" > android/local.properties
+          SDKMANAGER="$(find "$SDK_DIR" -type f -name sdkmanager 2>/dev/null | head -n 1 || true)"
+          if [ -n "$SDKMANAGER" ]; then
+            set +o pipefail
+            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+            set -o pipefail
+            if [ ! -d "$SDK_DIR/platforms/android-35" ] || [ ! -d "$SDK_DIR/build-tools/35.0.0" ]; then
+              "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+            fi
+          fi
+
+      - name: Build Debug APK
+        working-directory: ./android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Prepare APK filename
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk midrar-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: midrar-android-apk
+          path: midrar-debug.apk
+          retention-days: 90
+
+      - name: Publish APK to GitHub Releases
+        continue-on-error: true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: Midrar Android APK (Latest)
+          body: Automatically built Android APK (debug build) from the latest commit.
+          files: midrar-debug.apk
+          prerelease: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

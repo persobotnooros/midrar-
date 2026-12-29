@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "مِدْرَار | Midrar",
+  "short_name": "مِدْرَار",
+  "description": "Comprehensive Islamic companion featuring prayer times, Holy Quran in Riwayat Qalun, Tafsir, Qibla, Fasting Tracker, Adhkar, and Habits.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04150f",
+  "theme_color": "#064e3b",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["lifestyle", "books", "education"]
+}
