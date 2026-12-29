@@ -46,6 +46,13 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Generate Midrar Android launcher icons and splash screens
+        run: |
+          if ! python3 -c "import PIL" >/dev/null 2>&1; then
+            python3 -m pip install --break-system-packages -q Pillow || python3 -m pip install -q Pillow
+          fi
+          python3 scripts/generate-android-icons.py .
+
       - name: Enable location permissions in AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"

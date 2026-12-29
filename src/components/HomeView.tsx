@@ -529,9 +529,19 @@ export function HomeView({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
         >
           <div className="w-full max-w-sm space-y-4 rounded-2xl border border-emerald-950/15 bg-white p-6 text-emerald-950 dark:border-emerald-800 dark:bg-[#072118] dark:text-emerald-50">
-            <h3 id="ios-install-title" className="text-lg font-bold">
-              تثبيت مِدْرَار على iPhone / iPad
-            </h3>
+            <div className="flex items-center gap-3">
+              <img
+                src="/pwa-192x192.png"
+                alt="أيقونة تطبيق مِدْرَار"
+                width={44}
+                height={44}
+                referrerPolicy="no-referrer"
+                className="h-11 w-11 shrink-0 rounded-xl border border-amber-500/35 object-cover shadow-sm"
+              />
+              <h3 id="ios-install-title" className="text-lg font-bold">
+                تثبيت مِدْرَار على iPhone / iPad
+              </h3>
+            </div>
             <ol className="list-decimal space-y-2 ps-5 text-sm leading-6 text-emerald-950/80 dark:text-emerald-100/80">
               <li>اضغط على زر المشاركة (Share) في شريط Safari.</li>
               <li>مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية».</li>

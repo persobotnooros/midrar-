@@ -65,13 +65,21 @@ export function Header({ activeTab, onSelectTab, theme, onToggleTheme, onOpenAbo
       {/* Clean single-row 3-zone top bar with safe-area clearance */}
       <header className="sticky top-0 z-30 border-b border-emerald-950/10 bg-[#f6f7f4]/90 pt-[env(safe-area-inset-top)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] backdrop-blur-md dark:border-emerald-900/50 dark:bg-[#04150f]/90">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:gap-6 sm:px-6">
-          {/* Zone 1: Brand wordmark */}
+          {/* Zone 1: Brand icon & wordmark */}
           <button
             type="button"
             onClick={() => handleSelect('home')}
-            className="font-quran shrink-0 whitespace-nowrap text-2xl font-bold leading-none text-emerald-900 transition-colors hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded dark:text-amber-300 dark:hover:text-amber-200"
+            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg text-emerald-900 transition-colors hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-300 dark:hover:text-amber-200"
           >
-            مِدْرَار
+            <img
+              src="/pwa-192x192.png"
+              alt="أيقونة مِدْرَار"
+              width={32}
+              height={32}
+              referrerPolicy="no-referrer"
+              className="h-8 w-8 shrink-0 rounded-lg border border-amber-500/30 object-cover shadow-sm"
+            />
+            <span className="font-quran text-2xl font-bold leading-none">مِدْرَار</span>
           </button>
 
           {/* Zone 2: Concise single-line desktop nav links */}

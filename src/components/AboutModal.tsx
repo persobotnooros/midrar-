@@ -1,4 +1,4 @@
-import { Heart, MapPin, Sparkles, X } from 'lucide-react';
+import { MapPin, Sparkles, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { APP_DEVELOPER, APP_RELEASE_DATE, APP_VERSION } from '../constants/appInfo';
 
@@ -35,9 +35,14 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-900/10 text-emerald-800 dark:bg-amber-400/15 dark:text-amber-300">
-              <Heart className="h-5 w-5" />
-            </div>
+            <img
+              src="/pwa-192x192.png"
+              alt="أيقونة تطبيق مِدْرَار"
+              width={44}
+              height={44}
+              referrerPolicy="no-referrer"
+              className="h-11 w-11 shrink-0 rounded-xl border border-amber-500/35 object-cover shadow-sm"
+            />
             <div>
               <h2
                 id="about-modal-title"
